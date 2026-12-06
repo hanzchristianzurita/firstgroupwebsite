@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDIHS Student Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f7f2;
+    color: #26352a;
+}
+
+header {
+    background: linear-gradient(135deg, #14532d, #228b45);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+header img {
+    width: 115px;
+    height: 135px;
+    object-fit: cover;
+    border: 3px solid white;
+    border-radius: 14px;
+}
+
+header h3 {
+    margin-top: 10px;
+    font-size: 19px;
+}
+
+header p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+nav {
+    background: #14532d;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.12);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 19px;
+    display: block;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+nav a:hover,
+nav a:focus {
+    background: #2e8b50;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #14532d;
+    min-width: 180px;
+    z-index: 20;
+    border-radius: 0 0 9px 9px;
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    padding: 12px 15px;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+.container {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    min-height: 420px;
+}
+
+.sidebar {
+    width: 225px;
+    min-width: 225px;
+    background: white;
+    padding: 15px;
+    border: 1px solid #e0eade;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.sidebar a {
+    display: block;
+    color: #246239;
+    text-decoration: none;
+    padding: 13px 11px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sidebar a:hover {
+    background: #e4f2e6;
+    padding-left: 17px;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    min-height: 420px;
+    background: white;
+    padding: 28px;
+    border: 1px solid #e5ece3;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.content h2 {
+    color: #176534;
+    margin-bottom: 12px;
+}
+
+.content h3 {
+    color: #176534;
+    margin: 18px 0 10px;
+}
+
+.content hr {
+    width: 70px;
+    border: 0;
+    height: 3px;
+    background: #35a45a;
+    border-radius: 5px;
+    margin: 12px 0 22px;
+}
+
+.content p {
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+.grade-banner {
+    background: linear-gradient(135deg, #14532d, #32a852);
+    color: white;
+    padding: 32px 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.grade-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.grade-banner h1 {
+    color: white;
+    font-size: 38px;
+    margin: 17px 0 5px;
+}
+
+.grade-banner h2 {
+    color: white;
+    font-size: 20px;
+}
+
+.grade-banner p {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.info-section {
+    background: #f0f7ed;
+    padding: 22px;
+    border-left: 5px solid #238443;
+    border-radius: 11px;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    color: #176534;
+    margin-bottom: 14px;
+}
+
+.card-container {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid #dce9d9;
+    border-radius: 12px;
+    padding: 19px;
+    flex: 1 1 200px;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.10);
+}
+
+.info-card h3 {
+    color: #176534;
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.about-avatar {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #228b45;
+    margin-bottom: 10px;
+}
+
+.quote-box {
+    background: #e5f0df;
+    border: 1px solid #d2e5ce;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.quote-box h3 {
+    color: #176534;
+    margin-bottom: 8px;
+}
+
+.content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+.content th,
+.content td {
+    border: 1px solid #999;
+    padding: 12px;
+    text-align: left;
+    line-height: 1.6;
+    color: #333;
+}
+
+.content th {
+    background: #245c3a;
+    color: white;
+    text-align: center;
+}
+
+.activity-box {
+    background: #f7faf7;
+    border: 1px solid #dce9d9;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 18px 0;
+}
+
+.activity-box h3 {
+    color: #176534;
+    margin-bottom: 12px;
+}
+
+.activity-box ul,
+.activity-box ol {
+    padding-left: 25px;
+    line-height: 1.9;
+}
+
+.activity-box textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.skills-container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.skills-header {
+    background: linear-gradient(135deg, #14532d, #228b45);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.skills-header h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.skills-info {
+    margin-bottom: 20px;
+}
+
+.skills-info label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.skills-info input,
+.skills-question input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.skills-container h3 {
+    color: #176534;
+    border-bottom: 2px solid #35a45a;
+    padding-bottom: 8px;
+    margin: 25px 0 15px;
+}
+
+.skills-question {
+    background: #f0f7ed;
+    border: 1px solid #dce9d9;
+    border-left: 5px solid #238443;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.skills-question p {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.skills-question label {
+    display: block;
+    margin: 9px 0;
+    cursor: pointer;
+}
+
+.skills-question input[type="radio"] {
+    margin-right: 7px;
+    accent-color: #228b45;
+}
+
+.item-feedback {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.item-feedback.correct {
+    color: #14532d;
+}
+
+.item-feedback.wrong {
+    color: #b91c1c;
+}
+
+.save-status {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.skills-button {
+    background: #176534;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+    margin-right: 5px;
+}
+
+.skills-button:hover:not(:disabled) {
+    background: #2e8b50;
+}
+
+.skills-button:disabled {
+    background: #789080;
+    cursor: not-allowed;
+}
+
+#skillsResult,
+#assessmentResult {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.8;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #e5f0df;
+    color: #14532d;
+    border: 1px solid #c9dfc8;
+}
+
+.skills-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+footer {
+    background: linear-gradient(135deg, #14532d, #1d7139);
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 22px 12px;
+    gap: 18px;
+}
+
+.member {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.member img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.member p {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .container {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .sidebar a {
+        margin-bottom: 0;
+        font-size: 12px;
+        padding: 11px 8px;
+    }
+
+    .content {
+        width: 100%;
+        padding: 20px 16px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+    .grade-banner h1 {
+        font-size: 32px;
+    }
+
+    .grade-banner h2 {
+        font-size: 17px;
+    }
+
+    .member {
+        flex-direction: column;
+        width: 28%;
+        gap: 7px;
+    }
+
+    .member p {
+        font-size: 11px;
+    }
+
+    .content th,
+    .content td {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-banner {
+        padding: 25px 12px;
+    }
+
+    .info-card {
+        flex-basis: 100%;
+    }
+
+    .skills-container {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <img src="IMG_4283.jpeg" alt="Profile">
+    <h3>10 - Makiling</h3>
+    <p>Santa Domingo Integrated High School</p>
+    <p>Batang Santo Likas na Mabait, Metalero, at Aktibo!</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#" onclick="showPage('Home'); return false;">Home</a>
+    <a href="#" onclick="showGuide(); return false;">Guide</a>
+    <a href="#" onclick="showContents(); return false;">Contents</a>
+    <a href="#" onclick="showInformation(); return false;">Information</a>
+    <a href="#" onclick="showActivity(); return false;">Activity</a>
+    <a href="#" onclick="showPage('Assessments'); return false;">Assessments</a>
+    <a href="#" onclick="showEnrichmentActivity(); return false;">Enrichment Activity</a>
+
+    <div class="dropdown">
+        <a href="#" onclick="return false;">About Us ▾</a>
+        <div class="dropdown-content">
+            <a href="#" onclick="showPage('About Me'); return false;">About Me</a>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN LAYOUT -->
+
+<div class="container">
+
+    <aside class="sidebar">
+        <a href="#" onclick="showContent('Performance Standard'); return false;">Performance Standard</a>
+        <a href="#" onclick="showContent('Central Standard'); return false;">Central Standard</a>
+        <a href="#" onclick="showContent('Learning Competency'); return false;">Learning Competency</a>
+        <a href="#" onclick="showContent('References'); return false;">References</a>
+    </aside>
+
+    <main class="content" id="mainContent">
+
+        <div class="grade-banner">
+            <span class="grade-label">STUDENT PORTFOLIO</span>
+            <h1>GRADE 8</h1>
+            <h2>TLE INDUSTRIAL ARTS</h2>
+            <p>Santa Domingo Integrated High School</p>
+        </div>
+
+        <div class="info-section">
+            <h2>About Our Subject</h2>
+            <p>
+                Industrial arts is a school subject and cultural field
+                centered on how humans change materials to increase
+                their value, and on the social consequences of those changes.
+            </p>
+            <p>
+                Its scope runs from classroom woodworking and metalwork
+                to industrial design, architecture, and the aesthetic
+                quality of mass-produced goods.
+            </p>
+        </div>
+
+        <h2 class="section-title">Explore Industrial Arts</h2>
+
+        <div class="card-container">
+            <div class="info-card">
+                <h3>Craft</h3>
+                <p>Learning how to create and improve useful products.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Technology</h3>
+                <p>Understanding tools, materials, and technology.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Creativity</h3>
+                <p>Developing creativity through practical activities.</p>
+            </div>
+        </div>
+
+        <div class="quote-box">
+            <h3>Our Learning Journey</h3>
+            <p>
+                Industrial Arts Serves General Education About Industry,
+                Craft, and Technology's Social Consequences.
+            </p>
+        </div>
+
+    </main>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="member">
+        <a href="https://www.facebook.com/share/1MXVn99GT8/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <img src="/HANZIE/IMG_4037.jpeg" alt="Rhiniel Ian">
+        </a>
+        <p>Rhiniel Ian Pugayan</p>
+    </div>
+
+    <div class="member">
+        <a href="https://www.facebook.com/share/19JNytHf1t/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <img src="/HANZIE/activity/IMG_4209.jpeg" alt="Hanz Christian">
+        </a>
+        <p>Hanz Christian Zurita</p>
+    </div>
+
+    <div class="member">
+        <a href="https://www.facebook.com/share/1DaW3bHAnP/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <img src="/HANZIE/activity/IMG_4038.jpeg" alt="John Cedrick">
+        </a>
+        <p>John Cedrick Ysip</p>
+    </div>
+</footer>
+
+<script>
+
+/* GOOGLE SHEETS RECORDING ENDPOINT */
+const GOOGLE_SCRIPT_URL = "ILAGAY_DITO_ANG_WEB_APP_URL";
+
+function recordSubmission(payload, statusElementId, buttonElement) {
+    const statusEl = document.getElementById(statusElementId);
+
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "ILAGAY_DITO_ANG_WEB_APP_URL") {
+        if (statusEl) {
+            statusEl.innerHTML = "Paalala: Hindi pa nalalagay ang Google Apps Script URL kaya hindi pa naka-save sa Google Sheet.";
+            statusEl.style.color = "#b45309";
+        }
+        return;
+    }
+
+    if (buttonElement) {
+        buttonElement.disabled = true;
+    }
+
+    if (statusEl) {
+        statusEl.innerHTML = "Sinesave ang sagot sa Google Sheet...";
+        statusEl.style.color = "#374151";
+    }
+
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    })
+    .then(() => {
+        if (statusEl) {
+            statusEl.innerHTML = "Na-record na ang sagot mo sa Google Sheet.";
+            statusEl.style.color = "#14532d";
+        }
+    })
+    .catch(() => {
+        if (statusEl) {
+            statusEl.innerHTML = "Na-check ang score pero nagka-error sa pag-save sa Google Sheet.";
+            statusEl.style.color = "#b91c1c";
+        }
+        if (buttonElement) {
+            buttonElement.disabled = false;
+        }
+    });
+}
+
+function setItemFeedback(boxId, fbId, isCorrect, correctLabel) {
+    const box = document.getElementById(boxId);
+    const fb = document.getElementById(fbId);
+    if (!box || !fb) return;
+
+    if (isCorrect) {
+        box.style.borderLeftColor = "#14532d";
+        fb.className = "item-feedback correct";
+        fb.textContent = "✅ Tama!";
+    } else {
+        box.style.borderLeftColor = "#b91c1c";
+        fb.className = "item-feedback wrong";
+        fb.textContent = `❌ Mali. Tamang sagot: ${correctLabel}`;
+    }
+}
+
+function resetItemFeedbacks(prefix, count) {
+    for (let i = 1; i <= count; i++) {
+        const box = document.getElementById(`box-${prefix}${i}`);
+        const fb = document.getElementById(`fb-${prefix}${i}`);
+        if (box) box.style.borderLeftColor = "#238443";
+        if (fb) {
+            fb.className = "item-feedback";
+            fb.textContent = "";
+        }
+    }
+}
+
+/* ABOUT ME SECTION (GROUP CREATORS) */
+function showAboutMe() {
+    const main = document.getElementById("mainContent");
+
+    main.innerHTML = `
+        <h2>About Me</h2>
+        <hr>
+
+        <div class="info-section">
+            <h3>Group Creators</h3>
+           <p>
+  We are students from <strong>10 - Makiling</strong> at
+  <strong>Santa Domingo Integrated High School</strong> who created
+  this TLE Industrial Arts student portfolio.
+</p>
+        </div>
+
+        <div class="card-container">
+            <div class="info-card">
+                <a href="https://www.facebook.com/share/1MXVn99GT8/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+                    <img src="/HANZIE/IMG_4037.jpeg" alt="Rhiniel Ian Pugayan" class="about-avatar">
+                </a>
+                <h3>Rhiniel Ian Pugayan</h3>
+                <p><strong>Section:</strong> 10 - Makiling</p>
+                <p>I’m Rhiniel Ian Pugayan. I like listening to music and playing basketball.</p>
+            </div>
+
+            <div class="info-card">
+                <a href="https://www.facebook.com/share/19JNytHf1t/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+                    <img src="/HANZIE/activity/IMG_4209.jpeg" alt="Hanz Christian Zurita" class="about-avatar">
+                </a>
+                <h3>Hanz Christian Zurita</h3>
+                <p><strong>Section:</strong> 10 - Makiling</p>
+                <p>I’m Hanz Christian Zurita. My hobbies are playing instruments, playing basketball, and listening to music.</p>
+            </div>
+
+            <div class="info-card">
+                <a href="https://www.facebook.com/share/1DaW3bHAnP/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+                    <img src="/HANZIE/activity/IMG_4038.jpeg" alt="John Cedrick Ysip" class="about-avatar">
+                </a>
+                <h3>John Cedrick Ysip</h3>
+                <p><strong>Section:</strong> 10 - Makiling</p>
+                <p>I’m John Cedrick Ysip. My hobbies are playing Call of Duty: Mobile and solving Rubik's cube.</p>
+            </div>
+        </div>
+    `;
+}
+
+/* HOME PAGE AND NAVIGATION */
+
+function showPage(page) {
+
+    const main = document.getElementById("mainContent");
+
+    if (page === "Home") {
+
+        main.innerHTML = `
+            <div class="grade-banner">
+                <span class="grade-label">STUDENT PORTFOLIO</span>
+                <h1>GRADE 8</h1>
+                <h2>TLE INDUSTRIAL ARTS</h2>
+                <p>Santa Domingo Integrated High School</p>
+            </div>
+
+            <div class="info-section">
+                <h2>About Our Subject</h2>
+                <p>
+                    Industrial arts is a school subject and cultural field
+                    centered on how humans change materials to increase
+                    their value, and on the social consequences of those changes.
+                </p>
+                <p>
+                    Its scope runs from classroom woodworking and metalwork
+                    to industrial design, architecture, and the aesthetic
+                    quality of mass-produced goods.
+                </p>
+            </div>
+
+            <h2 class="section-title">Explore Industrial Arts</h2>
+
+            <div class="card-container">
+                <div class="info-card">
+                    <h3>Craft</h3>
+                    <p>Learning how to create and improve useful products.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Technology</h3>
+                    <p>Understanding tools, materials, and technology.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Creativity</h3>
+                    <p>Developing creativity through practical activities.</p>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <h3>Our Learning Journey</h3>
+                <p>
+                    Industrial Arts Serves General Education About Industry,
+                    Craft, and Technology's Social Consequences.
+                </p>
+            </div>
+        `;
+    }
+
+    else if (page === "Assessments") {
+        showAssessment();
+    }
+
+    else if (page === "About Me") {
+        showAboutMe();
+    }
+
+    else {
+        main.innerHTML = `
+            <h2>${page}</h2>
+            <hr>
+            <p>TLE Industrial Arts</p>
+        `;
+    }
+}
+
+
+/* GUIDE PAGE */
+
+function showGuide() {
+
+    const main = document.getElementById("mainContent");
+
+    main.innerHTML = `
+        <h2>Guide</h2>
+        <hr>
+
+        <h2>What Industrial Arts Is</h2>
+
+        <p>
+            Industrial Arts is an educational subject that focuses
+            on practical skills, technical knowledge, and the use
+            of materials and technology. It helps students understand
+            how different products are designed, created, and improved.
+        </p>
+
+        <p>
+            Students learn through hands-on activities, demonstrations,
+            projects, and proper use of tools and equipment.
+        </p>
+
+        <h2>How to Study Industrial Arts</h2>
+
+        <p>
+            Students should understand the lesson, identify the
+            materials and tools needed, follow the correct procedures,
+            and practice safety at all times.
+        </p>
+
+        <h3>Important Reminders</h3>
+
+        <ul>
+            <li>Read the instructions carefully.</li>
+            <li>Prepare all materials before starting.</li>
+            <li>Wear appropriate protective equipment.</li>
+            <li>Use tools properly and carefully.</li>
+            <li>Keep the working area clean.</li>
+            <li>Review your work after completing the activity.</li>
+        </ul>
+    `;
+}
+
+
+/* CONTENTS PAGE */
+
+function showContents() {
+
+    const main = document.getElementById("mainContent");
+
+    main.innerHTML = `
+        <h2>Contents</h2>
+        <hr>
+
+        <h2>Core Subject Areas</h2>
+
+        <p>
+            Industrial Arts includes different technical areas
+            that help students understand the basic principles
+            of construction, manufacturing, maintenance, and design.
+        </p>
+
+        <div class="card-container">
+
+            <div class="info-card">
+                <h3>Woodworking</h3>
+                <p>Working with wood to create useful products.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Metalworking</h3>
+                <p>Shaping and joining different metal materials.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Electrical</h3>
+                <p>Understanding basic electrical circuits and wiring.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Automotive</h3>
+                <p>Learning vehicle inspection and maintenance.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Welding</h3>
+                <p>Joining metal materials using heat.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Technical Drafting</h3>
+                <p>Creating accurate technical drawings and plans.</p>
+            </div>
+
+        </div>
+    `;
+}
+
+
+/* INFORMATION PAGE - 20 TOPICS */
+
+function showInformation() {
+
+    const main = document.getElementById("mainContent");
+
+    main.innerHTML = `
+
+        <div class="grade-banner">
+            <span class="grade-label">LEARNING MATERIALS</span>
+            <h1>INDUSTRIAL ARTS</h1>
+            <h2>INFORMATION AND KNOWLEDGE</h2>
+            <p>GRADE 8 - TLE INDUSTRIAL ARTS</p>
+        </div>
+
+        <div class="info-section">
+            <h2>Welcome to Industrial Arts Information</h2>
+
+            <p>
+                Industrial Arts is an important part of Technology
+                and Livelihood Education (TLE). It teaches students
+                practical skills, technical knowledge, creativity,
+                and proper working habits. It prepares learners to
+                perform different tasks involving tools, equipment,
+                materials, and technology.
+            </p>
+
+            <p>
+                Through this subject, students learn how to create,
+                repair, maintain, and improve different products
+                while practicing safety and responsibility.
+            </p>
+        </div>
+
+        <h2 class="section-title">Explore Industrial Arts</h2>
+
+        <div class="card-container">
+
+            <div class="info-card">
+                <h3>01. What is Industrial Arts?</h3>
+                <p>
+                    Industrial Arts is a field of education that teaches
+                    practical and technical skills related to different
+                    industries. It includes woodworking, metalworking,
+                    electrical installation, welding, and automotive servicing.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>02. Importance of Industrial Arts</h3>
+                <p>
+                    Industrial Arts helps students develop useful skills
+                    that can be applied in everyday life. It encourages
+                    independence, creativity, responsibility, and
+                    problem-solving abilities.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>03. Objectives of Industrial Arts</h3>
+                <p>
+                    Its objectives are to develop technical skills,
+                    promote creativity, teach proper tool usage,
+                    encourage workplace safety, and prepare students
+                    for future careers and opportunities.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>04. Woodworking</h3>
+                <p>
+                    Woodworking involves measuring, cutting, shaping,
+                    and assembling wood to create furniture,
+                    decorations, and other useful products.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>05. Metalworking</h3>
+                <p>
+                    Metalworking focuses on cutting, bending,
+                    shaping, and joining metal materials to produce
+                    different tools, objects, and structures.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>06. Electrical Installation</h3>
+                <p>
+                    Electrical installation teaches students the basics
+                    of electrical wiring, circuits, electrical components,
+                    and safe installation procedures.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>07. Automotive Servicing</h3>
+                <p>
+                    Automotive servicing involves inspecting, maintaining,
+                    troubleshooting, and repairing vehicles to ensure
+                    their proper performance and safety.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>08. Welding</h3>
+                <p>
+                    Welding is the process of joining metal materials
+                    using heat and specialized techniques. Proper
+                    protective equipment must always be used.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>09. Technical Drafting</h3>
+                <p>
+                    Technical drafting involves creating accurate
+                    drawings and plans used in construction, engineering,
+                    manufacturing, and other technical fields.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>10. Common Tools and Equipment</h3>
+                <p>
+                    Common Industrial Arts tools include hammers,
+                    screwdrivers, pliers, measuring tapes, handsaws,
+                    try squares, wrenches, and drills. Each tool has
+                    a specific purpose.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>11. Safety Rules</h3>
+                <p>
+                    Students must follow safety instructions, wear
+                    proper protective equipment, use tools correctly,
+                    keep the workplace clean, and report damaged
+                    equipment to prevent accidents.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>12. Personal Protective Equipment (PPE)</h3>
+                <p>
+                    PPE refers to protective clothing and equipment
+                    used to prevent injuries and accidents during
+                    work activities. Examples include safety helmets,
+                    goggles, gloves, safety shoes, and face shields.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>13. Benefits of Industrial Arts</h3>
+                <p>
+                    Studying Industrial Arts improves creativity,
+                    builds confidence, develops teamwork, improves
+                    hand-eye coordination, and provides practical
+                    skills that students can use in daily life.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>14. Career Opportunities</h3>
+                <p>
+                    Industrial Arts provides opportunities for careers
+                    such as electrician, welder, carpenter, automotive
+                    technician, machine operator, construction worker,
+                    furniture maker, and entrepreneur.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>15. Values in Industrial Arts</h3>
+                <p>
+                    Industrial Arts develops discipline, patience,
+                    honesty, responsibility, cooperation, and creativity.
+                    These values help students become responsible
+                    individuals and effective workers.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>16. History of Industrial Arts</h3>
+                <p>
+                    Industrial Arts developed from traditional
+                    craftsmanship and manual training. As industries
+                    and technology advanced, technical education
+                    became important in preparing skilled workers.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>17. Principles of Industrial Arts</h3>
+                <p>
+                    Its basic principles include proper planning,
+                    accurate measurement, quality workmanship,
+                    efficient use of materials, creativity,
+                    and workplace safety.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>18. Maintenance of Tools and Equipment</h3>
+                <p>
+                    Tools should be cleaned, inspected, properly stored,
+                    and maintained after every activity. Proper
+                    maintenance helps prevent accidents and extends
+                    the life of equipment.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>19. Workshop Procedures</h3>
+                <p>
+                    Students should prepare materials, inspect tools,
+                    wear PPE, follow instructions, perform tasks carefully,
+                    and clean their working areas after every activity.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>20. Environmental Responsibility</h3>
+                <p>
+                    Industrial Arts encourages recycling, reusing
+                    materials, reducing waste, and properly disposing
+                    of unwanted materials to protect the environment.
+                    Students can create useful projects from recycled
+                    materials.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="info-section">
+            <h2>Importance of Learning Industrial Arts</h2>
+
+            <p>
+                Industrial Arts is more than learning how to use tools
+                and equipment. It develops practical knowledge,
+                technical abilities, creativity, discipline, and
+                responsibility.
+            </p>
+
+            <p>
+                Through this subject, students gain valuable skills
+                that can help them in their daily lives, future careers,
+                and personal development.
+            </p>
+        </div>
+
+        <div class="quote-box">
+            <h3>Remember!</h3>
+            <p>
+                "Skills, Creativity, and Safety Lead to Quality Work."
+            </p>
+            <p>
+                Learn today, create tomorrow, and build a better future!
+            </p>
+        </div>
+    `;
+}
+
+
+/* ENRICHMENT ACTIVITY PAGE */
+
+function showEnrichmentActivity() {
+
+    const main = document.getElementById("mainContent");
+
+    main.innerHTML = `
+        <h2>Enrichment Activity: Industrial Arts</h2>
+        <hr>
+
+        <div class="activity-box">
+            <h3>My Sustainable Mini Project: Recycled Tool Organizer</h3>
+
+            <p><b>Objective:</b></p>
+
+            <p>
+                To create a useful project using recycled materials,
+                and to show the correct use of tools and safety practices.
+            </p>
+        </div>
+
+        <div class="activity-box">
+            <h3>Materials You Can Use</h3>
+
+            <ul>
+                <li>Old wood / scrap wood / thick cardboard</li>
+                <li>Old cans / plastic bottles</li>
+                <li>Nails, screws, glue</li>
+                <li>Sandpaper</li>
+                <li>Ruler, pencil, handsaw, hammer</li>
+            </ul>
+        </div>
+
+        <div class="activity-box">
+            <h3>Part A: Plan & Design (15 pts)</h3>
+
+            <ol>
+                <li>Draw the design of your Tool Organizer on bond paper.</li>
+                <li>Label each part: holder for hammer, screwdriver, nails.</li>
+                <li>Write the measurements, e.g. 20cm x 15cm x 10cm.</li>
+                <li>Write the list of materials and tools you will use.</li>
+            </ol>
+        </div>
+
+        <div class="activity-box">
+            <h3>Part B: Build It (25 pts)</h3>
+
+            <ol>
+                <li>Wear PPE before starting — goggles and gloves.</li>
+                <li>Measure and mark the wood/cardboard before cutting.</li>
+                <li>Cut carefully using a handsaw.</li>
+                <li>Sand the edges so they are not sharp.</li>
+                <li>Assemble using nails, screws, or glue.</li>
+                <li>Clean and organize your working area afterwards.</li>
+            </ol>
+        </div>
+
+        <div class="activity-box">
+            <h3>Part C: Explain & Reflect (10 pts)</h3>
+
+            <p>Answer in 5–7 sentences.</p>
+
+            <ol>
+                <li>What recycled materials did you use and why?</li>
+                <li>Which tool was the hardest to use and how did you use it safely?</li>
+                <li>How does your project help the environment and your home/school?</li>
+            </ol>
+
+            <h3>Reflection Answers</h3>
+
+            <textarea rows="8"
+                placeholder="Write your 5–7 sentence reflection here..."></textarea>
+        </div>
+
+        <div class="activity-box">
+            <h3>Rubric / How You Will Be Graded</h3>
+
+            <table>
+                <tr>
+                    <th>Criteria</th>
+                    <th>Points</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Design and Plan</td>
+                    <td>15 pts</td>
+                    <td>Clear, with measurements and labels.</td>
+                </tr>
+                <tr>
+                    <td>Workmanship / Quality</td>
+                    <td>25 pts</td>
+                    <td>Sturdy, clean, neat.</td>
+                </tr>
+                <tr>
+                    <td>Safety</td>
+                    <td>10 pts</td>
+                    <td>Used PPE, workplace is clean and organized.</td>
+                </tr>
+                <tr>
+                    <th colspan="2">Total</th>
+                    <th>50 points</th>
+                </tr>
+            </table>
+        </div>
+
+        <div class="quote-box">
+            <h3>Reminder</h3>
+            <p>
+                Be creative, reuse materials, follow safety practices,
+                and keep your workplace clean!
+            </p>
+            <p><b>Make something useful while helping the environment!</b></p>
+        </div>
+    `;
+}
+
+
+/* ACTIVITY PAGE */
+
+function showActivity() {
+
+    const main = document.getElementById("mainContent");
+
+    main.innerHTML = `
+        <div class="skills-container">
+
+            <div class="skills-header">
+                <h2>INDUSTRIAL ARTS</h2>
+                <p>Skills Challenge: Tools, Materials and Safety</p>
+            </div>
+
+            <div class="skills-info">
+                <label>Student Name:</label>
+                <input type="text" id="skillsStudent"
+                    placeholder="Enter your name">
+
+                <label>Grade and Section:</label>
+                <input type="text" id="skillsSection"
+                    placeholder="Enter your grade and section">
+            </div>
+
+            <form id="skillsQuiz">
+
+                <h3>Part I. Multiple Choice</h3>
+                <p>Choose the best answer.</p>
+
+                <div class="skills-question" id="box-q1">
+                    <p>1. Which material is commonly used in furniture making?</p>
+                    <label><input type="radio" name="q1" value="a"> A. Wood</label>
+                    <label><input type="radio" name="q1" value="b"> B. Paper</label>
+                    <label><input type="radio" name="q1" value="c"> C. Rubber band</label>
+                    <div class="item-feedback" id="fb-q1"></div>
+                </div>
+
+                <div class="skills-question" id="box-q2">
+                    <p>2. What tool is used to remove paint from a surface?</p>
+                    <label><input type="radio" name="q2" value="a"> A. Paint scraper</label>
+                    <label><input type="radio" name="q2" value="b"> B. Hammer</label>
+                    <label><input type="radio" name="q2" value="c"> C. Pliers</label>
+                    <div class="item-feedback" id="fb-q2"></div>
+                </div>
+
+                <div class="skills-question" id="box-q3">
+                    <p>3. What is the main purpose of sandpaper?</p>
+                    <label><input type="radio" name="q3" value="a"> A. To cut metal</label>
+                    <label><input type="radio" name="q3" value="b"> B. To smooth surfaces</label>
+                    <label><input type="radio" name="q3" value="c"> C. To measure wood</label>
+                    <div class="item-feedback" id="fb-q3"></div>
+                </div>
+
+                <div class="skills-question" id="box-q4">
+                    <p>4. Which tool is used to tighten bolts?</p>
+                    <label><input type="radio" name="q4" value="a"> A. Wrench</label>
+                    <label><input type="radio" name="q4" value="b"> B. Paintbrush</label>
+                    <label><input type="radio" name="q4" value="c"> C. Handsaw</label>
+                    <div class="item-feedback" id="fb-q4"></div>
+                </div>
+
+                <div class="skills-question" id="box-q5">
+                    <p>5. What should be done after finishing a project?</p>
+                    <label><input type="radio" name="q5" value="a"> A. Leave the tools anywhere</label>
+                    <label><input type="radio" name="q5" value="b"> B. Clean and organize the tools</label>
+                    <label><input type="radio" name="q5" value="c"> C. Throw away all materials</label>
+                    <div class="item-feedback" id="fb-q5"></div>
+                </div>
+
+                <h3>Part II. Identification</h3>
+                <p>Write the correct answer.</p>
+
+                <div class="skills-question" id="box-q6">
+                    <p>6. A tool used for painting walls and wooden surfaces.</p>
+                    <input type="text" id="q6" placeholder="Your answer">
+                    <div class="item-feedback" id="fb-q6"></div>
+                </div>
+
+                <div class="skills-question" id="box-q7">
+                    <p>7. A machine used for drilling holes.</p>
+                    <input type="text" id="q7" placeholder="Your answer">
+                    <div class="item-feedback" id="fb-q7"></div>
+                </div>
+
+                <div class="skills-question" id="box-q8">
+                    <p>8. Protective footwear used in workshops.</p>
+                    <input type="text" id="q8" placeholder="Your answer">
+                    <div class="item-feedback" id="fb-q8"></div>
+                </div>
+
+                <div class="skills-question" id="box-q9">
+                    <p>9. A tool used to check if a surface is level.</p>
+                    <input type="text" id="q9" placeholder="Your answer">
+                    <div class="item-feedback" id="fb-q9"></div>
+                </div>
+
+                <div class="skills-question" id="box-q10">
+                    <p>10. A material used to join pieces of wood.</p>
+                    <input type="text" id="q10" placeholder="Your answer">
+                    <div class="item-feedback" id="fb-q10"></div>
+                </div>
+
+                <h3>Part III. True or False</h3>
+
+                <div class="skills-question" id="box-q11">
+                    <p>11. Proper tool handling helps prevent accidents.</p>
+                    <label><input type="radio" name="q11" value="true"> TRUE</label>
+                    <label><input type="radio" name="q11" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-q11"></div>
+                </div>
+
+                <div class="skills-question" id="box-q12">
+                    <p>12. It is okay to work without proper safety equipment.</p>
+                    <label><input type="radio" name="q12" value="true"> TRUE</label>
+                    <label><input type="radio" name="q12" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-q12"></div>
+                </div>
+
+                <div class="skills-question" id="box-q13">
+                    <p>13. Measuring materials correctly helps produce accurate projects.</p>
+                    <label><input type="radio" name="q13" value="true"> TRUE</label>
+                    <label><input type="radio" name="q13" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-q13"></div>
+                </div>
+
+                <div class="skills-question" id="box-q14">
+                    <p>14. Broken tools should still be used.</p>
+                    <label><input type="radio" name="q14" value="true"> TRUE</label>
+                    <label><input type="radio" name="q14" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-q14"></div>
+                </div>
+
+                <div class="skills-question" id="box-q15">
+                    <p>15. Keeping the workplace clean is important.</p>
+                    <label><input type="radio" name="q15" value="true"> TRUE</label>
+                    <label><input type="radio" name="q15" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-q15"></div>
+                </div>
+
+                <button type="button" id="submitActivityBtn" class="skills-button"
+                    onclick="checkAnswers(this)">
+                    SUBMIT ACTIVITY
+                </button>
+
+                <button type="reset" class="skills-button"
+                    onclick="document.getElementById('skillsResult').innerHTML=''; document.getElementById('submitActivityBtn').disabled=false; resetItemFeedbacks('q', 15);">
+                    RESET
+                </button>
+
+            </form>
+
+            <div id="skillsResult"></div>
+
+            <div class="skills-footer">
+                <p>Industrial Arts Skills Challenge | Learning Activity</p>
+            </div>
+
+        </div>
+    `;
+}
+
+
+/* CHECK ACTIVITY ANSWERS */
+
+function checkAnswers(btnEl) {
+
+    let score = 0;
+
+    const answers = {
+        q1: { val: "a", label: "A. Wood" },
+        q2: { val: "a", label: "A. Paint scraper" },
+        q3: { val: "b", label: "B. To smooth surfaces" },
+        q4: { val: "a", label: "A. Wrench" },
+        q5: { val: "b", label: "B. Clean and organize the tools" },
+        q6: { accepted: ["paintbrush", "paint brush"], label: "Paintbrush" },
+        q7: { accepted: ["drill", "electric drill"], label: "Drill" },
+        q8: { accepted: ["safety shoes", "safety boots", "work boots"], label: "Safety shoes" },
+        q9: { accepted: ["spirit level", "level"], label: "Spirit level" },
+        q10: { accepted: ["wood glue", "glue"], label: "Wood glue" },
+        q11: { val: "true", label: "TRUE" },
+        q12: { val: "false", label: "FALSE" },
+        q13: { val: "true", label: "TRUE" },
+        q14: { val: "false", label: "FALSE" },
+        q15: { val: "true", label: "TRUE" }
+    };
+
+    const name = document.getElementById("skillsStudent").value.trim();
+    const section = document.getElementById("skillsSection").value.trim();
+
+    if (name === "") {
+        alert("Please enter your name first!");
+        return;
+    }
+
+    if (section === "") {
+        alert("Please enter your grade and section!");
+        return;
+    }
+
+    const recordedAnswers = [];
+
+    for (let i = 1; i <= 5; i++) {
+        const key = "q" + i;
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        const chosen = selected ? selected.value : "";
+        recordedAnswers.push(chosen);
+
+        const isCorrect = chosen === answers[key].val;
+        if (isCorrect) score++;
+        setItemFeedback(`box-${key}`, `fb-${key}`, isCorrect, answers[key].label);
+    }
+
+    for (let i = 6; i <= 10; i++) {
+        const key = "q" + i;
+        const rawInput = document.getElementById(key).value.trim();
+        const normalized = rawInput.toLowerCase();
+        recordedAnswers.push(rawInput);
+
+        const isCorrect = normalized !== "" && answers[key].accepted.includes(normalized);
+        if (isCorrect) score++;
+        setItemFeedback(`box-${key}`, `fb-${key}`, isCorrect, answers[key].label);
+    }
+
+    for (let i = 11; i <= 15; i++) {
+        const key = "q" + i;
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        const chosen = selected ? selected.value : "";
+        recordedAnswers.push(chosen);
+
+        const isCorrect = chosen === answers[key].val;
+        if (isCorrect) score++;
+        setItemFeedback(`box-${key}`, `fb-${key}`, isCorrect, answers[key].label);
+    }
+
+    let message = "";
+
+    if (score >= 12) {
+        message = "Excellent Work!";
+    }
+    else if (score >= 8) {
+        message = "Good Job! Keep Practicing!";
+    }
+    else {
+        message = "Keep Learning and Try Again!";
+    }
+
+    document.getElementById("skillsResult").innerHTML = `
+        Student: ${escapeAssessmentHTML(name)}
+        <br>
+        Grade and Section: ${escapeAssessmentHTML(section)}
+        <br>
+        Your Score: ${score} / 15
+        <br>
+        ${message}
+        <div class="save-status" id="activitySaveStatus"></div>
+    `;
+
+    recordSubmission({
+        type: "Activity",
+        studentName: name,
+        gradeSection: section,
+        score: `${score}/15`,
+        answers: recordedAnswers
+    }, "activitySaveStatus", btnEl);
+}
+
+
+/* ASSESSMENT PAGE */
+
+function showAssessment() {
+
+    const main = document.getElementById("mainContent");
+
+    main.innerHTML = `
+        <div class="skills-container">
+
+            <div class="skills-header">
+                <h2>INDUSTRIAL ARTS ASSESSMENT</h2>
+                <p>Knowledge and Skills Evaluation</p>
+            </div>
+
+            <div class="skills-info">
+                <label>Student Name:</label>
+                <input type="text" id="assessmentStudent"
+                    placeholder="Enter your full name">
+
+                <label>Grade and Section:</label>
+                <input type="text" id="assessmentSection"
+                    placeholder="Enter your grade and section">
+            </div>
+
+            <form id="assessmentForm">
+
+                <h3>Part I. Multiple Choice</h3>
+                <p>Choose the correct answer.</p>
+
+                <div class="skills-question" id="box-a1">
+                    <p>1. What protective equipment protects the eyes while welding?</p>
+                    <label><input type="radio" name="a1" value="a"> A. Gloves</label>
+                    <label><input type="radio" name="a1" value="b"> B. Safety goggles</label>
+                    <label><input type="radio" name="a1" value="c"> C. Apron</label>
+                    <div class="item-feedback" id="fb-a1"></div>
+                </div>
+
+                <div class="skills-question" id="box-a2">
+                    <p>2. Which tool is used to cut wood?</p>
+                    <label><input type="radio" name="a2" value="a"> A. Handsaw</label>
+                    <label><input type="radio" name="a2" value="b"> B. Hammer</label>
+                    <label><input type="radio" name="a2" value="c"> C. Wrench</label>
+                    <div class="item-feedback" id="fb-a2"></div>
+                </div>
+
+                <div class="skills-question" id="box-a3">
+                    <p>3. What is used to measure the length of materials?</p>
+                    <label><input type="radio" name="a3" value="a"> A. Pliers</label>
+                    <label><input type="radio" name="a3" value="b"> B. Tape measure</label>
+                    <label><input type="radio" name="a3" value="c"> C. Screwdriver</label>
+                    <div class="item-feedback" id="fb-a3"></div>
+                </div>
+
+                <div class="skills-question" id="box-a4">
+                    <p>4. Which tool is used to drive nails into wood?</p>
+                    <label><input type="radio" name="a4" value="a"> A. Hammer</label>
+                    <label><input type="radio" name="a4" value="b"> B. Paintbrush</label>
+                    <label><input type="radio" name="a4" value="c"> C. Ruler</label>
+                    <div class="item-feedback" id="fb-a4"></div>
+                </div>
+
+                <div class="skills-question" id="box-a5">
+                    <p>5. What should you do before using a power tool?</p>
+                    <label><input type="radio" name="a5" value="a"> A. Check its condition</label>
+                    <label><input type="radio" name="a5" value="b"> B. Play with it</label>
+                    <label><input type="radio" name="a5" value="c"> C. Remove its safety guard</label>
+                    <div class="item-feedback" id="fb-a5"></div>
+                </div>
+
+                <h3>Part II. Situational Questions</h3>
+                <p>Choose the safest and best action.</p>
+
+                <div class="skills-question" id="box-a6">
+                    <p>6. You see a damaged electrical wire. What should you do?</p>
+                    <label><input type="radio" name="a6" value="a"> A. Touch it</label>
+                    <label><input type="radio" name="a6" value="b"> B. Report it to the teacher</label>
+                    <label><input type="radio" name="a6" value="c"> C. Ignore it</label>
+                    <div class="item-feedback" id="fb-a6"></div>
+                </div>
+
+                <div class="skills-question" id="box-a7">
+                    <p>7. Your work area has scattered tools. What is the best action?</p>
+                    <label><input type="radio" name="a7" value="a"> A. Leave them there</label>
+                    <label><input type="radio" name="a7" value="b"> B. Organize and store them properly</label>
+                    <label><input type="radio" name="a7" value="c"> C. Hide them</label>
+                    <div class="item-feedback" id="fb-a7"></div>
+                </div>
+
+                <div class="skills-question" id="box-a8">
+                    <p>8. You need to smooth a rough wooden surface. What should you use?</p>
+                    <label><input type="radio" name="a8" value="a"> A. Sandpaper</label>
+                    <label><input type="radio" name="a8" value="b"> B. Hammer</label>
+                    <label><input type="radio" name="a8" value="c"> C. Wrench</label>
+                    <div class="item-feedback" id="fb-a8"></div>
+                </div>
+
+                <div class="skills-question" id="box-a9">
+                    <p>9. Why is measuring important before cutting?</p>
+                    <label><input type="radio" name="a9" value="a"> A. To waste materials</label>
+                    <label><input type="radio" name="a9" value="b"> B. To ensure accurate dimensions</label>
+                    <label><input type="radio" name="a9" value="c"> C. To make work harder</label>
+                    <div class="item-feedback" id="fb-a9"></div>
+                </div>
+
+                <div class="skills-question" id="box-a10">
+                    <p>10. What should you wear when working in a workshop?</p>
+                    <label><input type="radio" name="a10" value="a"> A. Slippers</label>
+                    <label><input type="radio" name="a10" value="b"> B. Proper safety equipment</label>
+                    <label><input type="radio" name="a10" value="c"> C. Loose accessories</label>
+                    <div class="item-feedback" id="fb-a10"></div>
+                </div>
+
+                <h3>Part III. True or False</h3>
+
+                <div class="skills-question" id="box-a11">
+                    <p>11. Safety rules help prevent workplace accidents.</p>
+                    <label><input type="radio" name="a11" value="true"> TRUE</label>
+                    <label><input type="radio" name="a11" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-a11"></div>
+                </div>
+
+                <div class="skills-question" id="box-a12">
+                    <p>12. It is safe to use broken tools.</p>
+                    <label><input type="radio" name="a12" value="true"> TRUE</label>
+                    <label><input type="radio" name="a12" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-a12"></div>
+                </div>
+
+                <div class="skills-question" id="box-a13">
+                    <p>13. Recycled materials can be used to create useful projects.</p>
+                    <label><input type="radio" name="a13" value="true"> TRUE</label>
+                    <label><input type="radio" name="a13" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-a13"></div>
+                </div>
+
+                <div class="skills-question" id="box-a14">
+                    <p>14. Tools should be returned to their proper storage after use.</p>
+                    <label><input type="radio" name="a14" value="true"> TRUE</label>
+                    <label><input type="radio" name="a14" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-a14"></div>
+                </div>
+
+                <div class="skills-question" id="box-a15">
+                    <p>15. Wearing safety goggles is unnecessary when cutting materials.</p>
+                    <label><input type="radio" name="a15" value="true"> TRUE</label>
+                    <label><input type="radio" name="a15" value="false"> FALSE</label>
+                    <div class="item-feedback" id="fb-a15"></div>
+                </div>
+
+                <button type="button" id="submitAssessmentBtn" class="skills-button"
+                    onclick="checkAssessment(this)">
+                    SUBMIT ASSESSMENT
+                </button>
+
+                <button type="reset" class="skills-button"
+                    onclick="document.getElementById('assessmentResult').innerHTML=''; document.getElementById('submitAssessmentBtn').disabled=false; resetItemFeedbacks('a', 15);">
+                    RESET
+                </button>
+
+            </form>
+
+            <div id="assessmentResult"></div>
+
+            <div class="skills-footer">
+                <p>Industrial Arts | Student Assessment</p>
+            </div>
+
+        </div>
+    `;
+}
+
+
+/* CHECK ASSESSMENT ANSWERS */
+
+function checkAssessment(btnEl) {
+
+    const name = document.getElementById("assessmentStudent").value.trim();
+    const section = document.getElementById("assessmentSection").value.trim();
+
+    if (name === "") {
+        alert("Please enter your student name!");
+        return;
+    }
+
+    if (section === "") {
+        alert("Please enter your grade and section!");
+        return;
+    }
+
+    const answers = {
+        a1: { val: "b", label: "B. Safety goggles" },
+        a2: { val: "a", label: "A. Handsaw" },
+        a3: { val: "b", label: "B. Tape measure" },
+        a4: { val: "a", label: "A. Hammer" },
+        a5: { val: "a", label: "A. Check its condition" },
+        a6: { val: "b", label: "B. Report it to the teacher" },
+        a7: { val: "b", label: "B. Organize and store them properly" },
+        a8: { val: "a", label: "A. Sandpaper" },
+        a9: { val: "b", label: "B. To ensure accurate dimensions" },
+        a10: { val: "b", label: "B. Proper safety equipment" },
+        a11: { val: "true", label: "TRUE" },
+        a12: { val: "false", label: "FALSE" },
+        a13: { val: "true", label: "TRUE" },
+        a14: { val: "true", label: "TRUE" },
+        a15: { val: "false", label: "FALSE" }
+    };
+
+    let score = 0;
+    const recordedAnswers = [];
+
+    for (let i = 1; i <= 15; i++) {
+        const key = "a" + i;
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        const chosen = selected ? selected.value : "";
+        recordedAnswers.push(chosen);
+
+        const isCorrect = chosen === answers[key].val;
+        if (isCorrect) score++;
+        setItemFeedback(`box-${key}`, `fb-${key}`, isCorrect, answers[key].label);
+    }
+
+    let message = "";
+
+    if (score >= 13) {
+        message = "Outstanding! Excellent work!";
+    }
+    else if (score >= 10) {
+        message = "Very Good! Keep it up!";
+    }
+    else if (score >= 7) {
+        message = "Good effort! Keep practicing!";
+    }
+    else {
+        message = "Keep learning and try again!";
+    }
+
+    document.getElementById("assessmentResult").innerHTML = `
+        Student Name: ${escapeAssessmentHTML(name)}
+        <br>
+        Grade and Section: ${escapeAssessmentHTML(section)}
+        <br>
+        Your Score: ${score} / 15
+        <br>
+        ${message}
+        <div class="save-status" id="assessmentSaveStatus"></div>
+    `;
+
+    recordSubmission({
+        type: "Assessment",
+        studentName: name,
+        gradeSection: section,
+        score: `${score}/15`,
+        answers: recordedAnswers
+    }, "assessmentSaveStatus", btnEl);
+}
+
+
+/* ESCAPE STUDENT INFORMATION */
+
+function escapeAssessmentHTML(text) {
+    return text.replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+    });
+}
+
+
+/* SIDEBAR CONTENT */
+
+function showContent(section) {
+
+    const main = document.getElementById("mainContent");
+
+    if (section === "Performance Standard") {
+
+        main.innerHTML = `
+            <h2>Performance Standard</h2>
+            <hr>
+
+            <table>
+                <tr>
+                    <th colspan="2">
+                        Simple Diagnostics and Troubleshooting in Industrial Arts Services
+                    </th>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        Simple diagnostics in industrial arts services rely on
+                        sensory inspection, error codes, and basic instruments
+                        that help technicians identify faults before using
+                        advanced tools. A structured approach includes
+                        detecting symptoms, locating faults, and identifying
+                        the failed component.
+                    </td>
+                </tr>
+
+                <tr>
+                    <th colspan="2">Diagnostics Techniques and Tools</th>
+                </tr>
+
+                <tr>
+                    <th>Technique</th>
+                    <th>What It Delivers</th>
+                </tr>
+
+                <tr>
+                    <td>Error codes / built-in annunciation</td>
+                    <td>Fast and accurate diagnosis.</td>
+                </tr>
+
+                <tr>
+                    <td>Sensory inspection</td>
+                    <td>Helps identify visible and noticeable problems.</td>
+                </tr>
+
+                <tr>
+                    <td>Structured troubleshooting</td>
+                    <td>Organized problem-solving procedures.</td>
+                </tr>
+
+                <tr>
+                    <td>Graphical analysis</td>
+                    <td>Helps understand and solve production problems.</td>
+                </tr>
+
+                <tr>
+                    <td>Fault simulators</td>
+                    <td>Provides practice in identifying equipment problems.</td>
+                </tr>
+
+                <tr>
+                    <th colspan="2">Structured Troubleshooting</th>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        Troubleshooting combines problem identification,
+                        cause generation, testing, repair, and evaluation.
+                        It helps students develop logical thinking and
+                        technical problem-solving skills.
+                    </td>
+                </tr>
+
+                <tr>
+                    <th colspan="2">Training and Instructional Support</th>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        Proper training helps students understand how to
+                        identify problems, use tools correctly, and perform
+                        repairs safely under proper supervision.
+                    </td>
+                </tr>
+            </table>
+        `;
+    }
+
+    else if (section === "Central Standard") {
+
+        main.innerHTML = `
+            <h2>Central Standard</h2>
+            <hr>
+
+            <table>
+                <tr>
+                    <th colspan="2">Central Standards in Industrial Arts</th>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        In Industrial Arts, central standards are the
+                        important rules and quality guidelines that
+                        ensure work is safe, legal, functional, and consistent.
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Standard</th>
+                    <th>Description</th>
+                </tr>
+
+                <tr>
+                    <td>Safety and Health</td>
+                    <td>
+                        Protects workers, students, and the public from
+                        hazards, accidents, and injuries.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Quality and Consistency</td>
+                    <td>
+                        Sets standards for materials, workmanship,
+                        measurements, and performance.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Legal Compliance</td>
+                    <td>
+                        Ensures that projects and services follow
+                        applicable laws and regulations.
+                    </td>
+                </tr>
+            </table>
+        `;
+    }
+
+    else if (section === "Learning Competency") {
+
+        main.innerHTML = `
+            <h2>Learning Competency</h2>
+            <hr>
+
+            <table>
+                <tr>
+                    <th colspan="2">Repair Service Cost in Industrial Arts</th>
+                </tr>
+
+                <tr>
+                    <th colspan="2">
+                        Are repair services in industrial settings cost-effective?
+                    </th>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        Repair services can reduce expenses when they
+                        prevent unnecessary replacement, downtime,
+                        and additional maintenance costs.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        Repair service costs depend on the type of work,
+                        materials, labor, equipment, transportation,
+                        and the quality of the repair.
+                    </td>
+                </tr>
+
+                <tr>
+                    <th colspan="2">Cost Drivers</th>
+                </tr>
+
+                <tr>
+                    <th>Cost Driver</th>
+                    <th>Description</th>
+                </tr>
+
+                <tr>
+                    <td>Asset Age</td>
+                    <td>Older machines may require more repairs.</td>
+                </tr>
+
+                <tr>
+                    <td>Preventive Maintenance</td>
+                    <td>Regular maintenance helps prevent costly damage.</td>
+                </tr>
+
+                <tr>
+                    <td>Operating Conditions</td>
+                    <td>Harsh conditions can increase maintenance needs.</td>
+                </tr>
+
+                <tr>
+                    <td>Materials</td>
+                    <td>Replacement parts and supplies affect repair expenses.</td>
+                </tr>
+
+                <tr>
+                    <td>Repair Technology</td>
+                    <td>Modern methods can improve repair efficiency.</td>
+                </tr>
+
+                <tr>
+                    <th colspan="2">Conclusion</th>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        Repair services are important because they help
+                        maintain equipment, reduce unnecessary expenses,
+                        and extend the useful life of materials and machines.
+                    </td>
+                </tr>
+            </table>
+        `;
+    }
+
+    else if (section === "References") {
+
+        main.innerHTML = `
+            <h2>References</h2>
+            <hr>
+
+            <table>
+                <tr>
+                    <th colspan="2">Industrial Arts References</th>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        The following are useful learning resources
+                        related to Industrial Arts, technical education,
+                        workplace safety, and practical skills.
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Reference</th>
+                    <th>Contribution</th>
+                </tr>
+
+                <tr>
+                    <td>Bonser and Mossman (1923)</td>
+                    <td>
+                        Established an important definition of
+                        Industrial Arts education.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Technology and Livelihood Education (TLE)</td>
+                    <td>
+                        Provides practical and technical learning
+                        opportunities for students.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Occupational Safety and Health Guidelines</td>
+                    <td>
+                        Provides information about workplace
+                        safety and accident prevention.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Technical Education and Skills Development Authority</td>
+                    <td>
+                        Offers technical-vocational training
+                        and competency standards in the Philippines.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Department of Education</td>
+                    <td>
+                        Provides educational resources and
+                        curriculum guidelines for learners.
+                    </td>
+                </tr>
+            </table>
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>
